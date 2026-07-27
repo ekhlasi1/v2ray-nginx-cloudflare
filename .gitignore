@@ -1,0 +1,74 @@
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# SSL certificates generated at runtime
+certs/
+
+# ACME/Let's Encrypt data
+acme/
+
+# Nginx HTML (challenge files)
+html/
+
+# Backup files
+*.backup
+*.bak
+*.tmp
+
+# OS generated files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (if any)
+node_modules/
+
+# Python (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# V2Ray generated configs
+v2ray/config/config.json
+!v2ray/config/config.template.json
+
+# Hysteria generated configs
+hysteria/config.yaml
+!hysteria/config.template.yaml
+
+# Generated client configs
+client-configs/
+*.vmess
+*.vless
+
+# Temporary files
+temp/
+tmp/

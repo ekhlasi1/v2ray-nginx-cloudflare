@@ -1,0 +1,33 @@
+# ============================================
+# Hysteria 2 Setup
+# ============================================
+# Reuses the Let's Encrypt certificate produced by nginx-proxy/acme.
+# Hysteria is UDP direct and should not be routed through Cloudflare proxy.
+# ============================================
+
+x-logging: &default-logging
+  driver: ${DOCKER_LOG_DRIVER:-json-file}
+  options:
+    max-size: ${DOCKER_LOG_MAX_SIZE:-2m}
+    max-file: "${DOCKER_LOG_MAX_FILE:-2}"
+
+networks:
+  v2ray-network:
+    driver: bridge
+
+services:
+  hysteria:
+    image: tobyxdd/hysteria:${HYSTERIA_VERSION:-latest}
+    container_name: ${HYSTERIA_CONTAINER_NAME:-hysteria}
+    restart: ${RESTART_POLICY:-always}
+    command: ["server", "-c", "/etc/hysteria.yaml"]
+    mem_limit: ${HYSTERIA_MEMORY_LIMIT:-128m}
+    logging: *default-logging
+    ports:
+      - "${HYSTERIA_PORT:-443}:${HYSTERIA_PORT:-443}/udp"
+    volumes:
+      - ./hysteria/config.yaml:/etc/hysteria.yaml:ro
+      - ./certs:/etc/hysteria/certs:ro
+      - ./logs/hysteria:/var/log/hysteria
+    networks:
+      - v2ray-network
